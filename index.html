@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvtoShina - Shina Sotuv</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#64748b',
+                        dark: '#0f172a',
+                        card: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tire-card:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(37, 99, 235, 0.3); }
+    </style>
+</head>
+<body class="bg-dark text-white">
+    <!-- Header -->
+    <header class="bg-card/95 backdrop-blur border-b border-gray-800 sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-circle-notch text-primary text-2xl"></i>
+                    <h1 class="text-2xl font-bold">Avto<span class="text-primary">Shina</span></h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="cartBtn" class="relative p-2">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cartCount" class="hidden absolute -top-1 -right-1 bg-primary w-5 h-5 rounded-full text-xs flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="bg-gradient-to-b from-card to-dark py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4">Mashingiz uchun <span class="text-primary">to'g'ri</span> shinalarni toping</h1>
+            <p class="text-gray-400 max-w-2xl mx-auto">Modelingizni tanlang va mos shinalarni ko'ring</p>
+        </div>
+    </section>
+
+    <!-- Car Models -->
+    <section class="py-8 bg-card/50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-3" id="carModels">
+                <button class="model-btn active bg-primary text-white px-5 py-2 rounded-full font-bold" data-model="hammasi">Hammasi</button>
+                <button class="model-btn bg-dark border border-gray-700 px-5 py-2 rounded-full hover:border-primary" data-model="Toyota">Toyota</button>
+                <button class="model-btn bg-dark border border-gray-700 px-5 py-2 rounded-full hover:border-primary" data-model="Honda">Honda</button>
+                <button class="model-btn bg-dark border border-gray-700 px-5 py-2 rounded-full hover:border-primary" data-model="BMW">BMW</button>
+                <button class="model-btn bg-dark border border-gray-700 px-5 py-2 rounded-full hover:border-primary" data-model="Mercedes">Mercedes</button>
+                <button class="model-btn bg-dark border border-gray-700 px-5 py-2 rounded-full hover:border-primary" data-model="Audi">Audi</button>
+                <button class="model-btn bg-dark border border-gray-700 px-5 py-2 rounded-full hover:border-primary" data-model="Hyundai">Hyundai</button>
+                <button class="model-btn bg-dark border border-gray-700 px-5 py-2 rounded-full hover:border-primary" data-model="Chevrolet">Chevrolet</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap gap-4">
+                <select id="widthFilter" class="bg-card border border-gray-700 rounded-lg px-4 py-2 focus:border-primary">
+                    <option value="">Kenglik (barcha)</option>
+                    <option value="145">145</option>
+                    <option value="155">155</option>
+                    <option value="165">165</option>
+                    <option value="175">175</option>
+                    <option value="185">185</option>
+                    <option value="195">195</option>
+                    <option value="205">205</option>
+                    <option value="215">215</option>
+                    <option value="225">225</option>
+                    <option value="235">235</option>
+                    <option value="245">245</option>
+                    <option value="255">255</option>
+                    <option value="265">265</option>
+                    <option value="275">275</option>
+                </select>
+                <select id="heightFilter" class="bg-card border border-gray-700 rounded-lg px-4 py-2 focus:border-primary">
+                    <option value="">Balandlik (barcha)</option>
+                    <option value="45">45</option>
+                    <option value="50">50</option>
+                    <option value="55">55</option>
+                    <option value="60">60</option>
+                    <option value="65">65</option>
+                    <option value="70">70</option>
+                    <option value="75">75</option>
+                    <option value="80">80</option>
+                </select>
+                <select id="diameterFilter" class="bg-card border border-gray-700 rounded-lg px-4 py-2 focus:border-primary">
+                    <option value="">Diametr (barcha)</option>
+                    <option value="13">13"</option>
+                    <option value="14">14"</option>
+                    <option value="15">15"</option>
+                    <option value="16">16"</option>
+                    <option value="17">17"</option>
+                    <option value="18">18"</option>
+                    <option value="19">19"</option>
+                    <option value="20">20"</option>
+                    <option value="21">21"</option>
+                    <option value="22">22"</option>
+                </select>
+                <select id="seasonFilter" class="bg-card border border-gray-700 rounded-lg px-4 py-2 focus:border-primary">
+                    <option value="">Fasl (barcha)</option>
+                    <option value="yoz">Yozgi</option>
+                    <option value="qish">Qishgi</option>
+                    <option value="all">All Season</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <main class="container mx-auto px-4 py-8">
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        </div>
+        <div id="noResults" class="hidden text-center py-12">
+            <i class="fas fa-search text-gray-600 text-5xl mb-4"></i>
+            <p class="text-gray-400 text-lg">Shina topilmadi</p>
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="fixed inset-y-0 right-0 w-full max-w-md bg-card z-50 transform translate-x-full transition duration-300 border-l border-gray-800">
+        <div class="flex flex-col h-full">
+            <div class="p-4 border-b border-gray-800 flex justify-between items-center">
+                <h2 class="text-xl font-bold">Savat</h2>
+                <button onclick="closeCart()" class="p-2"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+            <div class="p-4 border-t border-gray-800">
+                <div class="flex justify-between text-xl font-bold mb-4">
+                    <span>Jami:</span>
+                    <span id="cartTotal" class="text-primary">0 so'm</span>
+                </div>
+                <button onclick="openOrder()" class="w-full bg-primary hover:bg-blue-600 font-bold py-3 rounded-lg">Buyurtma Berish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="fixed inset-0 bg-black/90 z-50 hidden overflow-y-auto">
+        <div class="container mx-auto px-4 py-8">
+            <div class="max-w-lg mx-auto bg-card rounded-2xl p-6">
+                <h2 class="text-2xl font-bold mb-4">Buyurtma</h2>
+                <form id="orderForm" class="space-y-4">
+                    <input type="text" required placeholder="Ismingiz" class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3">
+                    <input type="tel" required placeholder="Telefon" class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3">
+                    <textarea placeholder="Manzil" class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 h-24"></textarea>
+                    <button type="submit" class="w-full bg-primary font-bold py-3 rounded-lg">Yuborish</button>
+                </form>
+                <button onclick="closeOrder()" class="mt-4 w-full text-gray-400">Bekor qilish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success -->
+    <div id="successModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center">
+        <div class="text-center p-8">
+            <div class="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-check text-3xl"></i></div>
+            <h2 class="text-2xl font-bold mb-2">Buyurtma Qabul!</h2>
+            <button onclick="closeSuccess()" class="bg-primary px-8 py-2 rounded-lg">Yopish</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-primary px-6 py-3 rounded-lg transform translate-y-20 opacity-0 transition duration-300">Savatga qo'shildi!</div>
+
+    <!-- Footer -->
+    <footer class="bg-card py-6 border-t border-gray-800 mt-8">
+        <div class="container mx-auto px-4 text-center text-gray-400">
+            <p>&copy; 2024 AvtoShina. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        const tires = [
+            { id: 1, brand: "Michelin", model: "Camry", width: 215, height: 55, diameter: 17, season: "yoz", price: 450000, car: "Toyota", image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=300" },
+            { id: 2, brand: "Bridgestone", model: "Accord", width: 225, height: 50, diameter: 18, season: "yoz", price: 420000, car: "Honda", image: "https://images.unsplash.com/photo-1569391572574-52a13ce4637a?w=300" },
+            { id: 3, brand: "Continental", model: "3-Series", width: 225, height: 45, diameter: 18, season: "yoz", price: 520000, car: "BMW", image: "https://images.unsplash.com/photo-1619636125505-14d724f76a6f?w=300" },
+            { id: 4, brand: "Goodyear", model: "C-Class", width: 205, height: 55, diameter: 16, season: "yoz", price: 380000, car: "Mercedes", image: "https://images.unsplash.com/photo-1619682817481-e994891cd1f5?w=300" },
+            { id: 5, brand: "Pirelli", model: "A4", width: 215, height: 60, diameter: 16, season: "yoz", price: 390000, car: "Audi", image: "https://images.unsplash.com/photo-1605248163677-72c4dbe1fb45?w=300" },
+            { id: 6, brand: "Nokian", model: "Elantra", width: 205, height: 55, diameter: 16, season: "qish", price: 410000, car: "Hyundai", image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=300" },
+            { id: 7, brand: "Yokohama", model: "Cruze", width: 195, height: 65, diameter: 15, season: "yoz", price: 320000, car: "Chevrolet", image: "https://images.unsplash.com/photo-1569391572574-52a13ce4637a?w=300" },
+            { id: 8, brand: "Dunlop", model: "Camry", width: 215, height: 55, diameter: 17, season: "all", price: 480000, car: "Toyota", image: "https://images.unsplash.com/photo-1619636125505-14d724f76a6f?w=300" },
+            { id: 9, brand: "Kumho", model: "Accord", width: 225, height: 50, diameter: 18, season: "yoz", price: 350000, car: "Honda", image: "https://images.unsplash.com/photo-1619682817481-e994891cd1f5?w=300" },
+            { id: 10, brand: "Nexen", model: "3-Series", width: 225, height: 45, diameter: 19, season: "yoz", price: 440000, car: "BMW", image: "https://images.unsplash.com/photo-1605248163677-72c4dbe1fb45?w=300" },
+            { id: 11, brand: "Hankook", model: "C-Class", width: 205, height: 55, diameter: 17, season: "qish", price: 470000, car: "Mercedes", image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=300" },
+            { id: 12, brand: "Toyo", model: "A4", width: 215, height: 60, diameter: 17, season: "all", price: 430000, car: "Audi", image: "https://images.unsplash.com/photo-1569391572574-52a13ce4637a?w=300" }
+        ];
+
+        let cart = [];
+        let currentModel = "hammasi";
+
+        function renderTires() {
+            const width = document.getElementById('widthFilter').value;
+            const height = document.getElementById('heightFilter').value;
+            const diameter = document.getElementById('diameterFilter').value;
+            const season = document.getElementById('seasonFilter').value;
+
+            const filtered = tires.filter(t => {
+                const matchModel = currentModel === "hammasi" || t.car === currentModel;
+                const matchWidth = !width || t.width === parseInt(width);
+                const matchHeight = !height || t.height === parseInt(height);
+                const matchDiameter = !diameter || t.diameter === parseInt(diameter);
+                const matchSeason = !season || t.season === season;
+                return matchModel && matchWidth && matchHeight && matchDiameter && matchSeason;
+            });
+
+            const grid = document.getElementById('productsGrid');
+            const noResults = document.getElementById('noResults');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            grid.innerHTML = filtered.map(t => `
+                <div class="tire-card bg-card rounded-xl overflow-hidden border border-gray-800 transition-all duration-300">
+                    <div class="relative h-40 bg-dark flex items-center justify-center">
+                        <i class="fas fa-circle-notch text-6xl text-gray-700"></i>
+                        <span class="absolute top-2 right-2 bg-primary px-2 py-1 rounded text-xs font-bold">${t.car}</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">${t.brand}</h3>
+                        <p class="text-gray-400 text-sm">${t.width}/${t.height}R${t.diameter}</p>
+                        <div class="flex gap-2 my-2">
+                            <span class="px-2 py-1 bg-dark rounded text-xs ${t.season === 'yoz' ? 'text-orange-400' : t.season === 'qish' ? 'text-blue-400' : 'text-green-400'}">
+                                ${t.season === 'yoz' ? 'Yozgi' : t.season === 'qish' ? 'Qishgi' : 'All Season'}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center mt-3">
+                            <span class="text-primary text-xl font-bold">${t.price.toLocaleString()} so'm</span>
+                            <button onclick="addToCart(${t.id})" class="bg-primary hover:bg-blue-600 px-4 py-2 rounded-lg text-sm">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const tire = tires.find(t => t.id === id);
+            if (!tire) return;
+            cart.push(tire);
+            updateCartUI();
+            showToast();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').textContent = cart.length;
+            document.getElementById('cartCount').classList.toggle('hidden', cart.length === 0);
+
+            const items = document.getElementById('cartItems');
+            const total = cart.reduce((s, t) => s + t.price, 0);
+
+            if (cart.length === 0) {
+                items.innerHTML = '<p class="text-center text-gray-400 py-8">Savat bo\'sh</p>';
+            } else {
+                items.innerHTML = cart.map((t, i) => `
+                    <div class="flex justify-between items-center bg-dark p-3 rounded-lg">
+                        <div>
+                            <p class="font-bold">${t.brand}</p>
+                            <p class="text-gray-400 text-sm">${t.width}/${t.height}R${t.diameter}</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-primary font-bold">${t.price.toLocaleString()}</span>
+                            <button onclick="removeFromCart(${i})" class="text-red-500"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('cartTotal').textContent = `${total.toLocaleString()} so'm`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2000);
+        }
+
+        document.querySelectorAll('.model-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.model-btn').forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                    b.classList.add('bg-dark', 'border', 'border-gray-700');
+                });
+                btn.classList.remove('bg-dark', 'border', 'border-gray-700');
+                btn.classList.add('bg-primary', 'text-white');
+                currentModel = btn.dataset.model;
+                renderTires();
+            });
+        });
+
+        document.getElementById('widthFilter').addEventListener('change', renderTires);
+        document.getElementById('heightFilter').addEventListener('change', renderTires);
+        document.getElementById('diameterFilter').addEventListener('change', renderTires);
+        document.getElementById('seasonFilter').addEventListener('change', renderTires);
+
+        document.getElementById('cartBtn').addEventListener('click', () => {
+            document.getElementById('cartSidebar').classList.remove('translate-x-full');
+        });
+
+        function closeCart() {
+            document.getElementById('cartSidebar').classList.add('translate-x-full');
+        }
+
+        function openOrder() {
+            closeCart();
+            document.getElementById('orderModal').classList.remove('hidden');
+        }
+
+        function closeOrder() {
+            document.getElementById('orderModal').classList.add('hidden');
+        }
+
+        function closeSuccess() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeOrder();
+            document.getElementById('successModal').classList.remove('hidden');
+            cart = [];
+            updateCartUI();
+            e.target.reset();
+        });
+
+        renderTires();
+    </script>
+</body>
+</html>
